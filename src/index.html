@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Algorithms</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Algoritmi su Array</h1>
+    </header>
+    <main>
+        <section id="introduction">
+            <h2>Introduzione</h2>
+            <p>Questa pagina esplora vari algoritmi comuni applicati agli array, con esempi e spiegazioni.</p>
+        </section>
+
+        <section id="sorting">
+            <h2>Algoritmi di Ordinamento</h2>
+            <h3>Bubble Sort</h3>
+            <p>Il Bubble Sort è un semplice algoritmo di ordinamento che scorre ripetutamente un elenco, confronta elementi adiacenti e li scambia se sono nell'ordine sbagliato. La passata attraverso l'elenco viene ripetuta fino a quando non sono necessari scambi, il che indica che l'elenco è ordinato.</p>
+            <pre><code>
+function bubbleSort(arr) {
+    let n = arr.length;
+    for (let i = 0; i < n - 1; i++) {
+        for (let j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                // swap arr[j] and arr[j+1]
+                let temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+    return arr;
+}
+            </code></pre>
+
+            <h3>Selection Sort</h3>
+            <p>Il Selection Sort è un algoritmo di ordinamento sul posto. Funziona dividendo l'elenco in due parti: la sottolista degli elementi già ordinati, che cresce dalla sinistra, e la sottolista degli elementi rimanenti non ordinati, che occupa il resto dell'array. L'algoritmo trova ripetutamente l'elemento minimo dalla sottolista non ordinata e lo sposta alla fine della sottolista ordinata.</p>
+            <pre><code>
+function selectionSort(arr) {
+    let n = arr.length;
+    for (let i = 0; i < n - 1; i++) {
+        let min_idx = i;
+        for (let j = i + 1; j < n; j++) {
+            if (arr[j] < arr[min_idx]) {
+                min_idx = j;
+            }
+        }
+        // Swap the found minimum element with the first element
+        let temp = arr[min_idx];
+        arr[min_idx] = arr[i];
+        arr[i] = temp;
+    }
+    return arr;
+}
+            </code></pre>
+        </section>
+
+        <section id="searching">
+            <h2>Algoritmi di Ricerca</h2>
+            <h3>Ricerca Lineare</h3>
+            <p>La ricerca lineare o sequenziale è un metodo per trovare un elemento all'interno di un elenco. Controlla sequenzialmente ogni elemento dell'elenco fino a quando non viene trovata una corrispondenza o l'intero elenco è stato cercato.</p>
+            <pre><code>
+function linearSearch(arr, x) {
+    let n = arr.length;
+    for (let i = 0; i < n; i++) {
+        if (arr[i] === x) {
+            return i; // Element found at index i
+        }
+    }
+    return -1; // Element not found
+}
+            </code></pre>
+
+            <h3>Ricerca Binaria</h3>
+            <p>La ricerca binaria è un algoritmo efficiente per trovare un elemento da un elenco ordinato di elementi. Funziona dividendo ripetutamente a metà la parte dell'elenco che potrebbe contenere l'elemento, fino a quando non si restringe la posizione possibile a una sola.</p>
+            <pre><code>
+function binarySearch(arr, x) {
+    let low = 0;
+    let high = arr.length - 1;
+    while (low <= high) {
+        let mid = Math.floor((low + high) / 2);
+        if (arr[mid] === x) {
+            return mid; // Element found at index mid
+        } else if (arr[mid] < x) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    return -1; // Element not found
+}
+            </code></pre>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Array Algorithms</p>
+    </footer>
+</body>
+</html>
